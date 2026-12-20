@@ -1,0 +1,333 @@
+<HTML>
+<TITLE>Options for ghecom </TITLE>
+<!--
+#COMMAND ghecom H -ohtml_options options.html
+#DATE    Dec 20,2026 14:16:26
+#LAST_MOD_DATE  2026/12/20
+-->
+<STYLE>
+CODE {
+background-color : #F0F0F0;
+font-family:monospace;
+}
+</STYLE>
+<BODY>
+<CENTER><H2>Options for ghecom</H2></CENTER>
+<CENTER><I>2026/12/20</I></CENTER>
+<UL>
+<LI>Contact:Takeshi KAWABATA
+<LI>Department of Information Sciences, Tohoku University
+<LI>Email : takeshi.kawabata.b8@tohoku.ac.jp
+</UL>
+<P>
+<HR>
+<H4>MODE 'A' :options for reading protein atomic structure</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-ipdb</CODE></TD><TD>string</TD><TD></TD><TD>input PDB file</TD></TR>
+<TR><TD><CODE>-icif</CODE></TD><TD>string</TD><TD></TD><TD>input mmCIF file</TD></TR>
+<TR><TD><CODE>-ch</CODE></TD><TD>string</TD><TD>-</TD><TD>Chain ID</TD></TR>
+<TR><TD><CODE>-atmhet</CODE></TD><TD>['A','H','B']</TD><TD>A</TD><TD>Read only ATOM 'A', only HETATM 'H', both 'B' </TD></TR>
+<TR><TD><CODE>-IgnoreHydrogen</CODE></TD><TD>['T' or 'F']</TD><TD>T</TD><TD>ignore hydrogen atoms and skip to read hydrogen atoms</TD></TR>
+<TR><TD><CODE>-asym_id</CODE></TD><TD>string</TD><TD></TD><TD>label_asym_id for mmCIF file (only for -icif)</TD></TR>
+<TR><TD><CODE>-assembly</CODE></TD><TD>string</TD><TD></TD><TD>assembly_id for mmCIF file (only for -icif)</TD></TR>
+<TR><TD><CODE>-model</CODE></TD><TD>['S','M']</TD><TD>M</TD><TD>'S':read only single model (for NMR). 'M':read multiple models (for biological unit) </TD></TR>
+<TR><TD><CODE>-model_num</CODE></TD><TD>string</TD><TD>-1</TD><TD>select model number  '-1':no-select '1':model=1 'le2' model<=2</TD></TR>
+<TR><TD><CODE>-gw</CODE></TD><TD>float</TD><TD>0.8</TD><TD>grid width</TD></TR>
+<TR><TD><CODE>-ovdwpdb</CODE></TD><TD>string</TD><TD></TD><TD>output PDB   file for VdW protein 3D grids</TD></TR>
+<TR><TD><CODE>-ovdwmap</CODE></TD><TD>string</TD><TD></TD><TD>output 3Dmap file for VdW protein 3D grids</TD></TR>
+<TR><TD><CODE>-rvdw</CODE></TD><TD>['C','B','O','U']</TD><TD>C</TD><TD>vdwRadius type for input PDB file. 'C'hothia1976 'B'ondi1964, 'O'ccupancy, 'U'nified</TD></TR>
+<TR><TD><CODE>-runi</CODE></TD><TD>float</TD><TD>2.5</TD><TD>Radius_unified for '-rvdw U' or '-rlig U'</TD></TR>
+<TR><TD><CODE>-opdbin</CODE></TD><TD>string</TD><TD></TD><TD>output PDB file for the input atomic model</TD></TR>
+<TR><TD><CODE>-hetNCACOatm</CODE></TD><TD>['T','F']</TD><TD>T</TD><TD>If 'T',Change HETATM residues with N,CA,C,O into ATOM.</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'V' :options for reading 3D VOXEL map</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'L' :options for reading ligand protein atomic structure</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-iligpdb</CODE></TD><TD>string</TD><TD></TD><TD>input ligand PDB file</TD></TR>
+<TR><TD><CODE>-iligcif</CODE></TD><TD>string</TD><TD></TD><TD>input ligand mmCIF file</TD></TR>
+<TR><TD><CODE>-ligatmhet</CODE></TD><TD>['A','H','B']</TD><TD>B</TD><TD>Read only ATOM 'A', only HETATM 'H', both 'B' for ligand</TD></TR>
+<TR><TD><CODE>-ligch</CODE></TD><TD>string</TD><TD>-</TD><TD>Chain ID for ligand</TD></TR>
+<TR><TD><CODE>-ligasym_id</CODE></TD><TD>string</TD><TD></TD><TD>label_asym_id for mmCIF file (only for -iligcif)</TD></TR>
+<TR><TD><CODE>-ligassembly</CODE></TD><TD>string</TD><TD></TD><TD>assembly_id for mmCIF file (only for -iligcif)</TD></TR>
+<TR><TD><CODE>-ligrvdw</CODE></TD><TD>['C','B','O','U']</TD><TD>C</TD><TD>vdwRadius type for input ligand PDB file. 'C'hothia1976 'B'ondi1964, 'O'ccupancy, 'U'nified</TD></TR>
+<TR><TD><CODE>-ligruni</CODE></TD><TD>float</TD><TD>2.5</TD><TD>Radius_unified for '-rlig U'</TD></TR>
+<TR><TD><CODE>-oligpdb</CODE></TD><TD>string</TD><TD></TD><TD>output PDB file for ligand with calculated attributes at tFactor</TD></TR>
+<TR><TD><CODE>-oligin</CODE></TD><TD>string</TD><TD></TD><TD>output PDB file for input ligand atomic model.</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'D' :options for Dilation(+): X + P</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+<TR><TD><CODE>-oplpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for large probe grid</TD></TR>
+<TR><TD><CODE>-imap</CODE></TD><TD>[*.map, *.mrc]</TD><TD></TD><TD>Input 3D density map</TD></TR>
+<TR><TD><CODE>-cutoff</CODE></TD><TD>float</TD><TD>0.0</TD><TD>Cutoff density value for the 3D map</TD></TR>
+<TR><TD><CODE>-ogpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for grids</TD></TR>
+<TR><TD><CODE>-ogmap</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output 3Dmap file for grids</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'E' :options for Erosion(-):  X - P</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+<TR><TD><CODE>-oplpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for large probe grid</TD></TR>
+<TR><TD><CODE>-imap</CODE></TD><TD>[*.map, *.mrc]</TD><TD></TD><TD>Input 3D density map</TD></TR>
+<TR><TD><CODE>-cutoff</CODE></TD><TD>float</TD><TD>0.0</TD><TD>Cutoff density value for the 3D map</TD></TR>
+<TR><TD><CODE>-ogpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for grids</TD></TR>
+<TR><TD><CODE>-ogmap</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output 3Dmap file for grids</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'C' :options for Closing(cls):  X cls P = (X + P)-P</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+<TR><TD><CODE>-oplpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for large probe grid</TD></TR>
+<TR><TD><CODE>-imap</CODE></TD><TD>[*.map, *.mrc]</TD><TD></TD><TD>Input 3D density map</TD></TR>
+<TR><TD><CODE>-cutoff</CODE></TD><TD>float</TD><TD>0.0</TD><TD>Cutoff density value for the 3D map</TD></TR>
+<TR><TD><CODE>-ogpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for grids</TD></TR>
+<TR><TD><CODE>-ogmap</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output 3Dmap file for grids</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'O' :options for Opening(opn):  X opn P = (X - P)+P</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+<TR><TD><CODE>-oplpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for large probe grid</TD></TR>
+<TR><TD><CODE>-imap</CODE></TD><TD>[*.map, *.mrc]</TD><TD></TD><TD>Input 3D density map</TD></TR>
+<TR><TD><CODE>-cutoff</CODE></TD><TD>float</TD><TD>0.0</TD><TD>Cutoff density value for the 3D map</TD></TR>
+<TR><TD><CODE>-ogpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for grids</TD></TR>
+<TR><TD><CODE>-ogmap</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output 3Dmap file for grids</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'P' :options for Pocket:  [(X cls P) and X^c)] opn S</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rs</CODE></TD><TD>float</TD><TD>1.87</TD><TD>Radius for small probe sphere</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+<TR><TD><CODE>-opspdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for small probe grid</TD></TR>
+<TR><TD><CODE>-oplpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for large probe grid</TD></TR>
+<TR><TD><CODE>-imap</CODE></TD><TD>[*.map, *.mrc]</TD><TD></TD><TD>Input 3D density map</TD></TR>
+<TR><TD><CODE>-cutoff</CODE></TD><TD>float</TD><TD>0.0</TD><TD>Cutoff density value for the 3D map</TD></TR>
+<TR><TD><CODE>-ogpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for grids</TD></TR>
+<TR><TD><CODE>-ogmap</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output 3Dmap file for grids</TD></TR>
+<TR><TD><CODE>-opocpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output PDB file for Grid Points of Pocket</TD></TR>
+<TR><TD><CODE>-opocmap</CODE></TD><TD>*.map</TD><TD></TD><TD>Output 3Dmap file for Grid Points of Pocket</TD></TR>
+<TR><TD><CODE>-opropdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output PDB file for receptor protein with calculated attributes at tFactor.</TD></TR>
+<TR><TD><CODE>-ores</CODE></TD><TD>text</TD><TD></TD><TD>Output Rediue-based property file with calculated Rinaceess/Pocketness</TD></TR>
+<TR><TD><CODE>-orespdb</CODE></TD><TD>text</TD><TD></TD><TD>Output PDB file with Rediue-based Rinaceess/Pocketness</TD></TR>
+<TR><TD><CODE>-cluspock</CODE></TD><TD>['T','F']</TD><TD>T</TD><TD>Clustering Pockets</TD></TR>
+<TR><TD><CODE>-clussizeS</CODE></TD><TD>float(>=0.0)</TD><TD>0.0</TD><TD>Mininum size of pocket cluster, as number of small probe S.</TD></TR>
+<TR><TD><CODE>-clusrank</CODE></TD><TD>int(1,2,3..)</TD><TD>-1</TD><TD>rank keep for large clusters. if less than 0, ignore it. </TD></TR>
+<TR><TD><CODE>-genspheprb</CODE></TD><TD>['T','F']</TD><TD>F</TD><TD>Generate 3-contacting spherical probes</TD></TR>
+<TR><TD><CODE>-osphpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for spherical probes</TD></TR>
+<TR><TD><CODE>-osphdock</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output file for spherical probes in DOCK format</TD></TR>
+<TR><TD><CODE>-dclus_spheprobe</CODE></TD><TD>float</TD><TD>0.5</TD><TD> dis thre for reducing spherical probes by single linkage clustering</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'M' :options for Multiscale-pocket : argmin_k { [(X cls Pk) and X^c] opn S}</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rs</CODE></TD><TD>float</TD><TD>1.87</TD><TD>Radius for small probe sphere</TD></TR>
+<TR><TD><CODE>-rli</CODE></TD><TD>float</TD><TD>2.0</TD><TD>Radius for minimum large probe sphere</TD></TR>
+<TR><TD><CODE>-rlx</CODE></TD><TD>float</TD><TD>10.0</TD><TD>Radius for maximum large probe sphere</TD></TR>
+<TR><TD><CODE>-br</CODE></TD><TD>float</TD><TD>0.5</TD><TD>bin of large probe radius</TD></TR>
+<TR><TD><CODE>-opspdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for small probe grid</TD></TR>
+<TR><TD><CODE>-omppdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output multiscale probe PDB file</TD></TR>
+<TR><TD><CODE>-imap</CODE></TD><TD>[*.map, *.mrc]</TD><TD></TD><TD>Input 3D density map</TD></TR>
+<TR><TD><CODE>-cutoff</CODE></TD><TD>float</TD><TD>0.0</TD><TD>Cutoff density value for the 3D map</TD></TR>
+<TR><TD><CODE>-ogpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for grids</TD></TR>
+<TR><TD><CODE>-ogmap</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output 3Dmap file for grids</TD></TR>
+<TR><TD><CODE>-opocpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output PDB file for Grid Points of Pocket</TD></TR>
+<TR><TD><CODE>-opocmap</CODE></TD><TD>*.map</TD><TD></TD><TD>Output 3Dmap file for Grid Points of Pocket</TD></TR>
+<TR><TD><CODE>-opropdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output PDB file for receptor protein with calculated attributes at tFactor.</TD></TR>
+<TR><TD><CODE>-ores</CODE></TD><TD>text</TD><TD></TD><TD>Output Rediue-based property file with calculated Rinaceess/Pocketness</TD></TR>
+<TR><TD><CODE>-orespdb</CODE></TD><TD>text</TD><TD></TD><TD>Output PDB file with Rediue-based Rinaceess/Pocketness</TD></TR>
+<TR><TD><CODE>-cluspock</CODE></TD><TD>['T','F']</TD><TD>T</TD><TD>Clustering Pockets</TD></TR>
+<TR><TD><CODE>-clussizeS</CODE></TD><TD>float(>=0.0)</TD><TD>0.0</TD><TD>Mininum size of pocket cluster, as number of small probe S.</TD></TR>
+<TR><TD><CODE>-clusrank</CODE></TD><TD>int(1,2,3..)</TD><TD>-1</TD><TD>rank keep for large clusters. if less than 0, ignore it. </TD></TR>
+<TR><TD><CODE>-genspheprb</CODE></TD><TD>['T','F']</TD><TD>F</TD><TD>Generate 3-contacting spherical probes</TD></TR>
+<TR><TD><CODE>-osphpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for spherical probes</TD></TR>
+<TR><TD><CODE>-osphdock</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output file for spherical probes in DOCK format</TD></TR>
+<TR><TD><CODE>-dclus_spheprobe</CODE></TD><TD>float</TD><TD>0.5</TD><TD> dis thre for reducing spherical probes by single linkage clustering</TD></TR>
+<TR><TD><CODE>-iligpdb</CODE></TD><TD>string</TD><TD></TD><TD>input ligand PDB file</TD></TR>
+<TR><TD><CODE>-iligcif</CODE></TD><TD>string</TD><TD></TD><TD>input ligand mmCIF file</TD></TR>
+<TR><TD><CODE>-ligatmhet</CODE></TD><TD>['A','H','B']</TD><TD>B</TD><TD>Read only ATOM 'A', only HETATM 'H', both 'B' for ligand</TD></TR>
+<TR><TD><CODE>-ligch</CODE></TD><TD>string</TD><TD>-</TD><TD>Chain ID for ligand</TD></TR>
+<TR><TD><CODE>-ligasym_id</CODE></TD><TD>string</TD><TD></TD><TD>label_asym_id for mmCIF file (only for -iligcif)</TD></TR>
+<TR><TD><CODE>-ligassembly</CODE></TD><TD>string</TD><TD></TD><TD>assembly_id for mmCIF file (only for -iligcif)</TD></TR>
+<TR><TD><CODE>-ligrvdw</CODE></TD><TD>['C','B','O','U']</TD><TD>C</TD><TD>vdwRadius type for input ligand PDB file. 'C'hothia1976 'B'ondi1964, 'O'ccupancy, 'U'nified</TD></TR>
+<TR><TD><CODE>-ligruni</CODE></TD><TD>float</TD><TD>2.5</TD><TD>Radius_unified for '-rlig U'</TD></TR>
+<TR><TD><CODE>-oligpdb</CODE></TD><TD>string</TD><TD></TD><TD>output PDB file for ligand with calculated attributes at tFactor</TD></TR>
+<TR><TD><CODE>-oligin</CODE></TD><TD>string</TD><TD></TD><TD>output PDB file for input ligand atomic model.</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'CV' :options for cavity: U_k{I_X(C_k[(X^c - P)])} + P</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'CP' :options for Cave-pocket: (Outer[(X + P)^c] + P and  X)^c opn S</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'LCV' :options for Ligand-Contacting-Volume: [(X + 2P ) and X^c] opn S)</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'PRT' :options for Protrusion: {[(X cls S)^c cls P] and (X cls S) } opn S </H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+<TR><TD><CODE>-rsprt</CODE></TD><TD>float</TD><TD>1.4</TD><TD>Radius for small probe sphere for protrusion</TD></TR>
+<TR><TD><CODE>-oplpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>output PDB file for large probe grid</TD></TR>
+<TR><TD><CODE>-imap</CODE></TD><TD>[*.map, *.mrc]</TD><TD></TD><TD>Input 3D density map</TD></TR>
+<TR><TD><CODE>-cutoff</CODE></TD><TD>float</TD><TD>0.0</TD><TD>Cutoff density value for the 3D map</TD></TR>
+<TR><TD><CODE>-opocpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output PDB file for Grid Points of Pocket</TD></TR>
+<TR><TD><CODE>-opocmap</CODE></TD><TD>*.map</TD><TD></TD><TD>Output 3Dmap file for Grid Points of Pocket</TD></TR>
+<TR><TD><CODE>-opropdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output PDB file for receptor protein with calculated attributes at tFactor.</TD></TR>
+<TR><TD><CODE>-ores</CODE></TD><TD>text</TD><TD></TD><TD>Output Rediue-based property file with calculated Rinaceess/Pocketness</TD></TR>
+<TR><TD><CODE>-orespdb</CODE></TD><TD>text</TD><TD></TD><TD>Output PDB file with Rediue-based Rinaceess/Pocketness</TD></TR>
+<TR><TD><CODE>-cluspock</CODE></TD><TD>['T','F']</TD><TD>T</TD><TD>Clustering Pockets</TD></TR>
+<TR><TD><CODE>-clussizeS</CODE></TD><TD>float(>=0.0)</TD><TD>0.0</TD><TD>Mininum size of pocket cluster, as number of small probe S.</TD></TR>
+<TR><TD><CODE>-clusrank</CODE></TD><TD>int(1,2,3..)</TD><TD>-1</TD><TD>rank keep for large clusters. if less than 0, ignore it. </TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'MPRT' :options for Multi-scale protrusion: argmin_k {[(X cls S)^c cls Pk] and (X cls S) } opn S</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rli</CODE></TD><TD>float</TD><TD>2.0</TD><TD>Radius for minimum large probe sphere</TD></TR>
+<TR><TD><CODE>-rlx</CODE></TD><TD>float</TD><TD>10.0</TD><TD>Radius for maximum large probe sphere</TD></TR>
+<TR><TD><CODE>-br</CODE></TD><TD>float</TD><TD>0.5</TD><TD>bin of large probe radius</TD></TR>
+<TR><TD><CODE>-rsprt</CODE></TD><TD>float</TD><TD>1.4</TD><TD>Radius for small probe sphere for protrusion</TD></TR>
+<TR><TD><CODE>-omppdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output multiscale probe PDB file</TD></TR>
+<TR><TD><CODE>-opocpdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output PDB file for Grid Points of Pocket</TD></TR>
+<TR><TD><CODE>-opocmap</CODE></TD><TD>*.map</TD><TD></TD><TD>Output 3Dmap file for Grid Points of Pocket</TD></TR>
+<TR><TD><CODE>-opropdb</CODE></TD><TD>*.pdb</TD><TD></TD><TD>Output PDB file for receptor protein with calculated attributes at tFactor.</TD></TR>
+<TR><TD><CODE>-ores</CODE></TD><TD>text</TD><TD></TD><TD>Output Rediue-based property file with calculated Rinaceess/Pocketness</TD></TR>
+<TR><TD><CODE>-orespdb</CODE></TD><TD>text</TD><TD></TD><TD>Output PDB file with Rediue-based Rinaceess/Pocketness</TD></TR>
+<TR><TD><CODE>-cluspock</CODE></TD><TD>['T','F']</TD><TD>T</TD><TD>Clustering Pockets</TD></TR>
+<TR><TD><CODE>-clussizeS</CODE></TD><TD>float(>=0.0)</TD><TD>0.0</TD><TD>Mininum size of pocket cluster, as number of small probe S.</TD></TR>
+<TR><TD><CODE>-clusrank</CODE></TD><TD>int(1,2,3..)</TD><TD>-1</TD><TD>rank keep for large clusters. if less than 0, ignore it. </TD></TR>
+<TR><TD><CODE>-iligpdb</CODE></TD><TD>string</TD><TD></TD><TD>input ligand PDB file</TD></TR>
+<TR><TD><CODE>-iligcif</CODE></TD><TD>string</TD><TD></TD><TD>input ligand mmCIF file</TD></TR>
+<TR><TD><CODE>-ligatmhet</CODE></TD><TD>['A','H','B']</TD><TD>B</TD><TD>Read only ATOM 'A', only HETATM 'H', both 'B' for ligand</TD></TR>
+<TR><TD><CODE>-ligch</CODE></TD><TD>string</TD><TD>-</TD><TD>Chain ID for ligand</TD></TR>
+<TR><TD><CODE>-ligasym_id</CODE></TD><TD>string</TD><TD></TD><TD>label_asym_id for mmCIF file (only for -iligcif)</TD></TR>
+<TR><TD><CODE>-ligassembly</CODE></TD><TD>string</TD><TD></TD><TD>assembly_id for mmCIF file (only for -iligcif)</TD></TR>
+<TR><TD><CODE>-ligrvdw</CODE></TD><TD>['C','B','O','U']</TD><TD>C</TD><TD>vdwRadius type for input ligand PDB file. 'C'hothia1976 'B'ondi1964, 'O'ccupancy, 'U'nified</TD></TR>
+<TR><TD><CODE>-ligruni</CODE></TD><TD>float</TD><TD>2.5</TD><TD>Radius_unified for '-rlig U'</TD></TR>
+<TR><TD><CODE>-oligpdb</CODE></TD><TD>string</TD><TD></TD><TD>output PDB file for ligand with calculated attributes at tFactor</TD></TR>
+<TR><TD><CODE>-oligin</CODE></TD><TD>string</TD><TD></TD><TD>output PDB file for input ligand atomic model.</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'CVcmv' :options for cavity(complement of molecular volume): U_k{I_X(C_k[(X cls P)^c])}</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'CPKG' :options for Cave-pocket(KG-like definition)</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'CorP' :options for CavityOrPocket</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'CSph' :options for Contacting-spheres</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'CH' :options for Channel</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-rl</CODE></TD><TD>float</TD><TD>6.0</TD><TD>Radius for large probe sphere</TD></TR>
+<TR><TD><CODE>-CHNeighborNum</CODE></TD><TD>[6,18,26]</TD><TD>26</TD><TD>neighboring voxel number for 'CH'annel detection.</TD></TR>
+<TR><TD><CODE>-CHAlgoType</CODE></TD><TD>['B','D']</TD><TD>B</TD><TD>Algorithm for 'CH'annel detection. 'B'FG, 'D'ijkstra</TD></TR>
+<TR><TD><CODE>-CHStaEnd</CODE></TD><TD>['P1','P2','P3','G1','G2','G3']</TD><TD>P1</TD><TD>Start and End point setting.'Pi':i-th PCA axiss, 'Gi':center of gravity--i-th PCA axis</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'IP' :options for Interface_pocket_bwn_tro_chains</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'G' :options for Grid_comparison_binary</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'g' :options for Grid_comparison_multiscale</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'GcmpS' :options for Grid-vs-Sphere comparison</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'GcmpL' :options for Grid-vs-Ligand comparison</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'GcmpG' :options for Grid-vs-Grid   comparison</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'GtoV' :options for Grid-to-Volume_map conversion</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'Gsurf' :options for Surfacizaton of Grid</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'LcmpG' :options for Ligand-grid comparison (-ilg and -igA are required)</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'COMP' :options for Computation setup</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-ligtfac</CODE></TD><TD>['R','P','S','Z']</TD><TD>P</TD><TD>tFactor value for output ligand pdb file. 'R'inacc,'P'ocketness, 'S'hell_acc, 'Z'ero value</TD></TR>
+<TR><TD><CODE>-ligocc</CODE></TD><TD>['R','P','S','Z']</TD><TD>R</TD><TD>Occup   value for output ligand pdb file. 'R'inacc,'P'ocketness, 'S'hell_acc, 'Z'ero value</TD></TR>
+<TR><TD><CODE>-neighbor_voxel_num</CODE></TD><TD>[6,18,26]</TD><TD>26</TD><TD>neighboring voxel number</TD></TR>
+<TR><TD><CODE>-MAX_MEMORY_MEGA</CODE></TD><TD>float</TD><TD>2000.0</TD><TD>maximum memory size in mega byte</TD></TR>
+<TR><TD><CODE>-RecQue</CODE></TD><TD>['R','Q']</TD><TD>Q</TD><TD>'R'ecursive or 'Q'ueue for flood-fill or labeling</TD></TR>
+<TR><TD><CODE>-Nmax_cluster</CODE></TD><TD>int</TD><TD>5</TD><TD>maximum number of clusters</TD></TR>
+<TR><TD><CODE>-tfac</CODE></TD><TD>['R','P','S','Z']</TD><TD>P</TD><TD>tFactor value for output pdb file. 'R'inacc,'P'ocketness, 'S'hell_acc, 'Z'ero value</TD></TR>
+<TR><TD><CODE>-occ</CODE></TD><TD>['R','P','S','Z']</TD><TD>R</TD><TD>Occup   value for output pdb file. 'R'inacc,'P'ocketness, 'S'hell_acc, 'Z'ero value</TD></TR>
+</TABLE>
+<P>
+<H4>MODE 'H' :options for Help,tutorial,test</H4>
+<TABLE BORDER="1">
+<TR BGCOLOR="D0D0D0"><TD>option</TD><TD>type</TD><TD>default</TD><TD>description</TD></TR>
+<TR><TD><CODE>-h</CODE></TD><TD>0,1</TD><TD>0</TD><TD>show help message</TD></TR>
+<TR><TD><CODE>-ohtml_options</CODE></TD><TD>string</TD><TD></TD><TD>output html file for options</TD></TR>
+<TR><TD><CODE>-otxt_options</CODE></TD><TD>string</TD><TD></TD><TD>output txt file for options</TD></TR>
+<TR><TD><CODE>-omd_options</CODE></TD><TD>string</TD><TD></TD><TD>output md file for options</TD></TR>
+<TR><TD><CODE>-otxt_values</CODE></TD><TD>string</TD><TD></TD><TD>output txt file for assigned values</TD></TR>
+<TR><TD><CODE>-otxt_commands</CODE></TD><TD>string</TD><TD></TD><TD>output txt file for example commands</TD></TR>
+</TABLE>
+<P>
+</BODY>
+</HTML>

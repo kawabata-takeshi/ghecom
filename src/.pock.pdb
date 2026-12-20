@@ -1,0 +1,9 @@
+REMARK Output_Clusters_of_CHAR3DMAP_in_PDB_format()
+REMARK    COMMAND ghecom P
+REMARK  DATE_START Jul 30,2025 14:56:5
+REMARK  DATE_END   Jul 30,2025 14:56:5
+REMARK  COMP_TIME  0.002304 seconds
+REMARK Ncluster 0
+REMARK  grid_size    0    0    0
+REMARK  grid_width    0.800
+REMARK  OrigPos    0.000    0.000    0.000

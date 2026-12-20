@@ -1,0 +1,25 @@
+#UCSF ChimeraX script file 'commands.txt.3wz8_P.cxc'
+#COMMAND ghecom H -otxt_commands commands.txt
+#DATE    Dec 20,2026 13:59:31
+open 3wz8.pdb
+open IXV_3wz8.pdb
+open X_3wz8.pdb
+open prb6.0.pdb
+open prb1.87.pdb
+open P_3wz8_rs0.pdb
+open P_3wz8_cls.pdb
+open P_3wz8_cls_S4.pdb
+windowsize 1000 800
+set bgcolor white
+camera ortho
+lighting simple
+lighting depthCue false
+turn y 60
+turn x -30
+turn z 20
+display :GRD
+style :GRD sphere
+size :GRD atomRadius 0.5
+color :GRD gray
+rainbow #7 structure 
+color #8 blue

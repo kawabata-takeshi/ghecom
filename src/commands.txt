@@ -1,0 +1,58 @@
+#!/usr/bin/bash
+#COMMAND ghecom H -otxt_commands commands.txt
+#DATE    Dec 20,2026 13:59:31
+#LAST_MOD_DATE  2026/12/20
+#H
+wget https://data.pdbj.org/pub/pdb/data/structures/divided/pdb/wz/pdb3wz8.ent
+#H
+grep " IXV " pdb3wz8.ent  > IXV_3wz8.pdb
+#H
+grep -v " IXV " pdb3wz8.ent | grep -v " HOH " | grep -v "PEG" | grep -v "DMS"> 3wz8.pdb
+#D
+ghecom D -ipdb 3wz8.pdb -rl 1.6 -ogpdb D_3wz8.pdb -ogmap D_3wz8.map -oplpdb prb1.6.pdb -ovdwpdb X_3wz8.pdb
+#E
+ghecom E -ipdb 3wz8.pdb -rl 1.6 -ogpdb E_3wz8.pdb -ogmap E_3wz8.map
+#C
+ghecom C -ipdb 3wz8.pdb -rl 1.6 -ogpdb C_3wz8.pdb -ogmap C_3wz8.map
+#O
+ghecom O -ipdb 3wz8.pdb -rl 1.6 -ogpdb O_3wz8.pdb -ogmap O_3wz8.map
+#P
+ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock F -opocpdb P_3wz8.pdb -opocmap P_3wz8.map -oplpdb prb6.0.pdb -opspdb prb1.87.pdb
+#P
+ghecom P -ipdb 3wz8.pdb -rs 0.00 -rl 6.0 -cluspock F -opocpdb P_3wz8_rs0.pdb
+#P
+ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -opocpdb P_3wz8_cls.pdb -opocmap P_3wz8_cls.map -opropdb P_3wz8_pro.pdb
+#P
+ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -clussizeS 4 -opocpdb P_3wz8_cls_S4.pdb -opocmap P_3wz8_cls_S4.map -opropdb P_3wz8_pro_S4.pdb
+#P
+ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -clussizeS 4 -genspheprb T -osphpdb P_3wz8_cls_S4_sphe.pdb
+#M
+ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -opocmap M_3wz8_poc.map -opropdb M_3wz8_pro.pdb -ores M_3wz8_res.txt -orespdb M_3wz8_res.pdb -clussizeS 4 -omppdb mprobe.pdb
+#M
+ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -iligpdb IXV_3wz8.pdb -oligpdb M_IXV_3wz8.pdb
+#M
+ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -genspheprb T -osphpdb M_3wz8_sph.pdb
+#H
+wget https://data.pdbj.org/pub/pdb/data/structures/divided/pdb/lm/pdb1lmb.ent
+#H
+awk '(($5=="3")||($5=="4"))&&($4!="HOH"){print}' pdb1lmb.ent   > 1lmb_34.pdb
+#H
+awk '(($5=="1")||($5=="2"))&&($4!="HOH"){print}' pdb1lmb.ent   > 1lmb_12.pdb
+#PRT
+ghecom PRT -ipdb 1lmb_34.pdb -rspt 1.4 -rl 3.0 -opocpdb PRT_1lmb_poc.pdb -opocmap PRT_1lmb_poc.map -opropdb PRT_1lmb_pro.pdb
+#MPRT
+ghecom MPRT -ipdb 1lmb_34.pdb -opocpdb MPRT_1lmb_poc.pdb -opocmap MPRT_1lmb_poc.map -opropdb MPRT_1lmb_pro.pdb -cluspock F -ores MPRT_1lmb_res.txt -orespdb MPRT_1lmb_res.pdb
+#MPRT
+ghecom MPRT -ipdb 1lmb_34.pdb -opocpdb MPRT_1lmb_poc.pdb -opocmap MPRT_1lmb_poc.map -opropdb MPRT_1lmb_pro.pdb -cluspock F -iligpdb 1lmb_12.pdb -oligpdb MPRT_1lmb_12.pdb
+#H
+wget https://data.pdbj.org/pub/pdb/data/structures/divided/pdb/ao/pdb1aon.ent
+#H
+wget wget https://data.pdbj.org/pub/pdb/data/structures/divided/mmCIF/ao/1aon.cif
+#CV
+ghecom CV -ipdb 3wz8.pdb -gw 0.5 -rl 1.4 -cluspock T -opocpdb CV_3wz8.pdb
+#CV
+ghecom CV -icif 1aon.cif -gw 4 -rl 25 -cluspock F -opocpdb CV_1aon_pock.pdb -opocmap CV_1aon_pock.map
+#P
+ghecom P  -icif 1aon.cif -gw 4 -rs 10 -rl 25 -cluspock F -opocpdb P_1aon_pock.pdb -opocmap P_1aon_pock.map
+#CP
+ghecom CP -icif 1aon.cif -gw 4 -rs 10 -rl 25 -cluspock F -opocpdb CP_1aon_pock.pdb -opocmap CP_1aon_pock.map

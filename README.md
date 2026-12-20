@@ -16,6 +16,10 @@ the GNU Lesser General Public License (LGPL) version 3, see
 
 [https://www.gnu.org/licenses/lgpl-3.0.en.html](https://www.gnu.org/licenses/lgpl-3.0.en.html)
 
+# What is "ghecom" ? 
+
+The program GHECOM takes the three-dimensional structure of a protein as input and extracts geometric features, such as pockets. It represents shapes using a grid and performs calculations based on operations from mathematical morphology. The name GHECOM stands for "Grid-based HECOMi finder," where "HECOMi" is a Japanese term referring to a recessed or concave area.
+
 # Installation
 
 The source code of the ghecom is written in C, and developed and executed on

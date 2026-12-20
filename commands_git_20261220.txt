@@ -1,0 +1,23 @@
+#2026年  7月  9日 木曜日 19:25:41 JST
+#2026年  9月 18日 金曜日 19:40:51 JST
+#2026年 12月 20日 日曜日 14:21:34 JST
+
+## WEB address:  https;//github.com/kawabata-takeshi/ghecom
+
+gh auth login
+git init
+gh repo create ghecom --public
+git add src/
+git commit -m "Add src directory"
+git remote add origin https://github.com/kawabata-takeshi/ghecom
+※　すでにoriginが登録済なら、以下の２つのコマンドを実行 
+  git remote remove origin
+  git remote add origin https://github.com/kawabata-takeshi/ghecom
+git push origin main
+
+git add README_ghecom.md 
+git commit -m "add README_ghecom.md"
+
+git add doc
+git commit -m "Add doc directory"
+

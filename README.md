@@ -64,8 +64,8 @@ $$X$$ : VdW volume of protein
 
 |MODE(``-M``)|Type|Definition by Mathematical morphology|Description|
 |---|---|---|---|
-|[D](#D)|[Dilation](#D)| $X \oplus P$ | Dilated $ X $ by probe $ P $ |
-|[E](#E)|[Erosion](#E)|  $X \ominus P  $| Eroded  $ X $ by probe $ P $ |
+|[D](#D)|[Dilation](#D)| $X \oplus P$ | Dilated $X$ by probe $P$ |
+|[E](#E)|[Erosion](#E)|  $X \ominus P  $| Eroded  $X$ by probe $P$ |
 |[C](#C)|[Closing](#C)|  $X \bullet P = (X \oplus P) \ominus P $| Closing (molecular surface) $ X $ by probe $ P $. Space where $ P $ cannot enter around $ X $. |
 |[O](#O)|[Opening](#O)|  $X \circ P   = (X \ominus P) \oplus P $| Opening $ X $ by probe $ P $. Space where $ P $ can enter within $ X $. |
 |[P](#P)|[Pocket](#P)| $(X \bullet P ) \cap X^c ) \circ S$ |A small probe *S* can enter, but a large probe *P* cannot.|

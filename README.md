@@ -5,7 +5,7 @@ INSTRUCTION FOR PROGRAM GHECOM
 
 [https://pdbj.org/ghecom] (https://pdbj.org/ghecom)
 
-[Takeshi Kawabata]( takeshi.kawabata.b8@tohoku.ac.jp )
+[Takeshi Kawabata] takeshi.kawabata.b8@tohoku.ac.jp 
 
 2026/12/24
 
@@ -81,12 +81,12 @@ $$X$$ : VdW volume of protein
 |Example|Output|Command|
 |---|---|---|
 |Input structure|<A HREF="IMAGES/3wz8_ribbon.jpg"><IMG SRC="IMAGES/3wz8_ribbon.jpg" WIDTH=300></A>|PDB ID:3wz8 chain A (3wz8.pdb)|
-|VdW volume $ X $<br>(grid_width=0.8 Å)|<A HREF="IMAGES/X_3wz8.jpg"><IMG SRC="IMAGES/X_3wz8.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ovdwpdb X_3wz8.pdb`|
-|Probe $ P $ with radius 1.6 Å <BR>(grid_width=0.8 Å)|<A HREF="IMAGES/prb1.6.jpg"><IMG SRC="IMAGES/prb1.6.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6  -oplpdb prb1.6.pdb`|
-|Dilation $ X\oplus P $|<A HREF="IMAGES/D_3wz8.jpg"><IMG SRC="IMAGES/D_3wz8.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ogpdb D_3wz8.pdb`|
-|Erosion $ X \ominus P $|<A HREF="IMAGES/E_3wz8.jpg"><IMG SRC="IMAGES/E_3wz8.jpg" WIDTH=300></A>|`ghecom E -ipdb 3wz8.pdb -rl 1.6 -ogpdb E_3wz8.pdb`|
-|Closing $ X \bullet P $|<A HREF="IMAGES/C_3wz8.jpg"><IMG SRC="IMAGES/C_3wz8.jpg" WIDTH=300></A>|`ghecom C -ipdb 3wz8.pdb -rl 1.6 -ogpdb C_3wz8.pdb `|
-|Opening $ X \circ P   $|<A HREF="IMAGES/O_3wz8.jpg"><IMG SRC="IMAGES/O_3wz8.jpg" WIDTH=300></A>|`ghecom O -ipdb 3wz8.pdb -rl 1.6 -ogpdb O_3wz8.pdb`|
+|VdW volume $X$<br>(grid_width=0.8 Å)|<A HREF="IMAGES/X_3wz8.jpg"><IMG SRC="IMAGES/X_3wz8.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ovdwpdb X_3wz8.pdb`|
+|Probe $P$ with radius 1.6 Å <BR>(grid_width=0.8 Å)|<A HREF="IMAGES/prb1.6.jpg"><IMG SRC="IMAGES/prb1.6.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6  -oplpdb prb1.6.pdb`|
+|Dilation $X\oplus P$|<A HREF="IMAGES/D_3wz8.jpg"><IMG SRC="IMAGES/D_3wz8.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ogpdb D_3wz8.pdb`|
+|Erosion $X \ominus P$|<A HREF="IMAGES/E_3wz8.jpg"><IMG SRC="IMAGES/E_3wz8.jpg" WIDTH=300></A>|`ghecom E -ipdb 3wz8.pdb -rl 1.6 -ogpdb E_3wz8.pdb`|
+|Closing $X \bullet P$|<A HREF="IMAGES/C_3wz8.jpg"><IMG SRC="IMAGES/C_3wz8.jpg" WIDTH=300></A>|`ghecom C -ipdb 3wz8.pdb -rl 1.6 -ogpdb C_3wz8.pdb `|
+|Opening $X \circ P$|<A HREF="IMAGES/O_3wz8.jpg"><IMG SRC="IMAGES/O_3wz8.jpg" WIDTH=300></A>|`ghecom O -ipdb 3wz8.pdb -rl 1.6 -ogpdb O_3wz8.pdb`|
 
 # Usage: Pocket
 

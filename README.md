@@ -105,10 +105,10 @@ $$X$$ : VdW volume of protein
 |Example|Output|Command|
 |---|---|---|
 |Input structure|<A HREF="IMAGES/3wz8_ribbon_IXV_M.jpg"><IMG SRC="IMAGES/3wz8_ribbon_IXV_M.jpg" WIDTH=300></A>|PDB ID:3wz8 chain A (3wz8.pdb) and the liganx IXV (IXV_3wz8.pdb)|
-|VdW volume $ X $<br>(grid_width=0.8 Å)|<A HREF="IMAGES/X_3wz8_P.jpg"><IMG SRC="IMAGES/X_3wz8_P.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ovdwpdb X_3wz8.pdb`|
-|Multiscale probe $ \{P_k\} $ |<A HREF="IMAGES/mprobe.jpg"><IMG SRC="IMAGES/mprobe.jpg" WIDTH=300>|(grid_width=0.8 Å, Rmin=2.0 Å, Rmax=10.0 Å, Rbin=0.5 Å)|
-|Probe $ S $ <BR>with radius 1.87 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb1.87.jpg"><IMG SRC="IMAGES/prb1.87.jpg" WIDTH=300></A>||
-|Multiscale pocket<BR> $ I_P(x) = \argmin_k [x \in (X \bullet P_k ) \cap X^c ) \circ S] $ |<A HREF="IMAGES/M_3wz8_poc.jpg"><IMG SRC="IMAGES/M_3wz8_poc.jpg" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -ores M_3wz8_res.txt -clussizeS 4`|
+|VdW volume $X$<br>(grid_width=0.8 Å)|<A HREF="IMAGES/X_3wz8_P.jpg"><IMG SRC="IMAGES/X_3wz8_P.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ovdwpdb X_3wz8.pdb`|
+|Multiscale probe $\{P_k\}$ |<A HREF="IMAGES/mprobe.jpg"><IMG SRC="IMAGES/mprobe.jpg" WIDTH=300>|(grid_width=0.8 Å, Rmin=2.0 Å, Rmax=10.0 Å, Rbin=0.5 Å)|
+|Probe $S$ <BR>with radius 1.87 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb1.87.jpg"><IMG SRC="IMAGES/prb1.87.jpg" WIDTH=300></A>||
+|Multiscale pocket<BR> $I_P(x) = \argmin_k [x \in (X \bullet P_k ) \cap X^c ) \circ S]$ |<A HREF="IMAGES/M_3wz8_poc.jpg"><IMG SRC="IMAGES/M_3wz8_poc.jpg" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -ores M_3wz8_res.txt -clussizeS 4`|
 |Receptor molecule colored by pocketness|<A HREF="IMAGES/M_3wz8_res.jpg"><IMG SRC="IMAGES/M_3wz8_res.jpg" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -opocmap M_3wz8_poc.map -opropdb M_3wz8_pro.pdb -ores M_3wz8_res.txt -orespdb M_3wz8_res.pdb -clussizeS 4'|
 |Ligand molecule colored by Rinacc|<A HREF="IMAGES/3wz8_IXV_M.jpg" <IMG SRC="IMAGES/3wz8_IXV_M.jpg" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -iligpdb IXV_3wz8.pdb -oligpdb M_IXV_3wz8.pdb`|
 |Graph of Pocketness|<A HREF="IMAGES/M_3wz8_res.png"><IMG SRC="IMAGES/M_3wz8_res.png" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -ores M_3wz8_res.txt -clussizeS 4`|

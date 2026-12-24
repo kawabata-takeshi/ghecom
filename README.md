@@ -109,7 +109,7 @@ $$X$$ : VdW volume of protein
 |Multiscale probe $\{P_k\}$ |<A HREF="IMAGES/mprobe.jpg"><IMG SRC="IMAGES/mprobe.jpg" WIDTH=300>|(grid_width=0.8 Å, Rmin=2.0 Å, Rmax=10.0 Å, Rbin=0.5 Å)|
 |Probe $S$ <BR>with radius 1.87 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb1.87.jpg"><IMG SRC="IMAGES/prb1.87.jpg" WIDTH=300></A>||
 |Multiscale pocket<BR> $I_P(x) = \argmin_k [x \in (X \bullet P_k ) \cap X^c ) \circ S]$ |<A HREF="IMAGES/M_3wz8_poc.jpg"><IMG SRC="IMAGES/M_3wz8_poc.jpg" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -ores M_3wz8_res.txt -clussizeS 4`|
-|Receptor molecule colored by pocketness|<A HREF="IMAGES/M_3wz8_res.jpg"><IMG SRC="IMAGES/M_3wz8_res.jpg" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -opocmap M_3wz8_poc.map -opropdb M_3wz8_pro.pdb -ores M_3wz8_res.txt -orespdb M_3wz8_res.pdb -clussizeS 4'|
+|Receptor molecule colored by pocketness|<A HREF="IMAGES/M_3wz8_res.jpg"><IMG SRC="IMAGES/M_3wz8_res.jpg" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -opocmap M_3wz8_poc.map -opropdb M_3wz8_pro.pdb -ores M_3wz8_res.txt -orespdb M_3wz8_res.pdb -clussizeS 4`|
 |Ligand molecule colored by Rinacc|<A HREF="IMAGES/3wz8_IXV_M.jpg" <IMG SRC="IMAGES/3wz8_IXV_M.jpg" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -iligpdb IXV_3wz8.pdb -oligpdb M_IXV_3wz8.pdb`|
 |Graph of Pocketness|<A HREF="IMAGES/M_3wz8_res.png"><IMG SRC="IMAGES/M_3wz8_res.png" WIDTH=300></A>|`ghecom M -ipdb 3wz8.pdb -opocpdb M_3wz8_poc.pdb -ores M_3wz8_res.txt -clussizeS 4`|
 
@@ -118,7 +118,7 @@ $$X$$ : VdW volume of protein
 |Example|Output|Command|
 |---|---|---|
 |Clipped surface model of PDB ID:1aon|<A HREF="IMAGES/1aon_surface_clip.jpg"><IMG SRC="IMAGES/1aon_surface_clip.jpg" WIDTH=300></A>||
-|Pocket with Rlarge 25 Å|<A HREF="IMAGES/CV_1aon.jpg"><IMG SRC="IMAGES/CV_1aon.jpg" WIDTH=300></A>|`ghecom CV -icif 1aon.cif -gw 4 -rl 25 -cluspock F -opocpdb CV_1aon_pock.pdb -opocmap CV_1aon_pock.map'|
+|Pocket with Rlarge 25 Å|<A HREF="IMAGES/CV_1aon.jpg"><IMG SRC="IMAGES/CV_1aon.jpg" WIDTH=300></A>|`ghecom CV -icif 1aon.cif -gw 4 -rl 25 -cluspock F -opocpdb CV_1aon_pock.pdb -opocmap CV_1aon_pock.map`|
 |Cavity with Rlarge= 25 Å and Rsmall= 10 Å|<A HREF="IMAGES/P_1aon.jpg"><IMG SRC="IMAGES/P_1aon.jpg" WIDTH=300></A>|`ghecom P  -icif 1aon.cif -gw 4 -rs 10 -rl 25 -cluspock F -opocpdb P_1aon_pock.pdb -opocmap P_1aon_pock.map P_1aon_pock.map`|
 |Cave pocket with Rlarge= 25 Å and Rsmall= 10 Å|<A HREF="IMAGES/CP_1aon.jpg"><IMG SRC="IMAGES/CP_1aon.jpg" WIDTH=300></A>|`ghecom CP -icif 1aon.cif -gw 4 -rs 10 -rl 25 -cluspock F -opocpdb CP_1aon_pock.pdb -opocmap CP_1aon_pock.map`|
 

@@ -7,7 +7,7 @@ INSTRUCTION FOR PROGRAM GHECOM
 
 [Takeshi Kawabata]( takeshi.kawabata.b8@tohoku.ac.jp )
 
-2026/12/20
+2026/12/24
 
 Graduate School of Information Sciences, Tohoku University
 
@@ -41,10 +41,10 @@ will appear in the "../bin/" directory.
 # Notation for target and probe shapes 
 |Symbol|Description|
 |------|-----------|
-|$ X $|VdW volume of protein|
-|$ P $|large (external) probe|
-|$ S $|small (internal) probe|
-|$ P_k$| <I>k</I>-th large (external) probe|
+|$X$|VdW volume of protein|
+|$P$|large (external) probe|
+|$S$|small (internal) probe|
+|$P_k$| <I>k</I>-th large (external) probe|
 
 # Notation for  mathematical morphology
  

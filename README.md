@@ -39,6 +39,8 @@ If the sources is successfully compiled,  the execute file "ghecom"
 will appear in the "../bin/" directory.
 
 # Notation for target and probe shapes 
+$$X$$ : VdW volume of protein
+
 |Symbol|Description|
 |------|-----------|
 |$$X$$|VdW volume of protein|

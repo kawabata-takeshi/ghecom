@@ -65,15 +65,15 @@ $$X$$ : VdW volume of protein
 |MODE(``-M``)|Type|Definition by Mathematical morphology|Description|
 |---|---|---|---|
 |[D](#D)|[Dilation](#D)| $X \oplus P$ | Dilated $ X $ by probe $ P $ |
-|[E](#E)|[Erosion](#E)|  $ X \ominus P  $ | Eroded  $ X $ by probe $ P $ |
-|[C](#C)|[Closing](#C)|  $ X \bullet P = (X \oplus P) \ominus P $ | Closing (molecular surface) $ X $ by probe $ P $. Space where $ P $ cannot enter around $ X $. |
-|[O](#O)|[Opening](#O)|  $ X \circ P   = (X \ominus P) \oplus P $ | Opening $ X $ by probe $ P $. Space where $ P $ can enter within $ X $. |
-|[P](#P)|[Pocket](#P)| $ (X \bullet P ) \cap X^c ) \circ S $ |A small probe *S* can enter, but a large probe *P* cannot.|
-|[M](#M)|[Multiscale Pocket](#M)| $ I_P(x) = \argmin_k [x \in (X \bullet P_k ) \cap X^c ) \circ S] $ |calculate multiple pockets for $ K $ large probes $ P_k $, and take the pocket with the smallest $ P_k $
-|[V](#V)|[cavity](#V)| $ [\bigcup_{k}^{K} I_X (C_k[X^c \ominus P])]\oplus P  $ | A space where probe $ P $ can enter, but cannot escape to the outside.|
-|[CV](#CV)|[cave pocket](#CV)| $ ((C_{out}[(X \bullet P)^c \ominus P] \oplus P)^c \cap X^c ) \circ S $ | A space into which an internal probe $ P $ can enter, but an external probe $ P $ cannot enter from outside of $ X $. |
-|[PRT](#PRT)|[Protrusion](#PRT)| $ (X \bullet S)^c \bullet P ) \cap X ) \circ S $ | In the space within the molecule $ X $,a small probe *S* can enter, but a large probe *P* cannot.|
-|[MPRT](#MPRT)|[Multiscale Protrusion](#MPRT)| $ I_PRT(x) = \argmin_k [x \in (X \bullet S)^c \bullet P_k ) \cap X ) \circ S] $ |calculate multiple protrusions for $ K $ large probes $ P_k $, and take the protrusion with the smallest $ P_k $
+|[E](#E)|[Erosion](#E)|  $X \ominus P  $| Eroded  $ X $ by probe $ P $ |
+|[C](#C)|[Closing](#C)|  $X \bullet P = (X \oplus P) \ominus P $| Closing (molecular surface) $ X $ by probe $ P $. Space where $ P $ cannot enter around $ X $. |
+|[O](#O)|[Opening](#O)|  $X \circ P   = (X \ominus P) \oplus P $| Opening $ X $ by probe $ P $. Space where $ P $ can enter within $ X $. |
+|[P](#P)|[Pocket](#P)| $(X \bullet P ) \cap X^c ) \circ S$ |A small probe *S* can enter, but a large probe *P* cannot.|
+|[M](#M)|[Multiscale Pocket](#M)| $I_P(x) = \argmin_k [x \in (X \bullet P_k ) \cap X^c ) \circ S]$ |calculate multiple pockets for $ K $ large probes $P_k $, and take the pocket with the smallest $ P_k$
+|[V](#V)|[cavity](#V)| $[\bigcup_{k}^{K} I_X (C_k[X^c \ominus P])]\oplus P$ | A space where probe $ P $ can enter, but cannot escape to the outside.|
+|[CV](#CV)|[cave pocket](#CV)| $((C_{out}[(X \bullet P)^c \ominus P] \oplus P)^c \cap X^c ) \circ S$ | A space into which an internal probe $ P $ can enter, but an external probe $ P $ cannot enter from outside of $ X $. |
+|[PRT](#PRT)|[Protrusion](#PRT)| $(X \bullet S)^c \bullet P ) \cap X ) \circ S$ | In the space within the molecule $ X $,a small probe *S* can enter, but a large probe *P* cannot.|
+|[MPRT](#MPRT)|[Multiscale Protrusion](#MPRT)| $I_PRT(x) = \argmin_k [x \in (X \bullet S)^c \bullet P_k ) \cap X ) \circ S]$ |calculate multiple protrusions for $ K $ large probes $ P_k $, and take the protrusion with the smallest $ P_k $
 
 
 # Usage: Basic Operations of Morphology

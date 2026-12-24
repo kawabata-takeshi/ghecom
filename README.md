@@ -93,12 +93,12 @@ $$X$$ : VdW volume of protein
 |Example|Output|Command|
 |---|---|---|
 |Input structure|<A HREF="IMAGES/3wz8_ribbon_IXV_P.jpg"><IMG SRC="IMAGES/3wz8_ribbon_IXV_P.jpg" WIDTH=300></A>|PDB ID:3wz8 chain A (3wz8.pdb) <BR>and the liganx IXV (IXV_3wz8.pdb)|
-|VdW volume $ X $<br>(grid_width=0.8 Å)|<A HREF="IMAGES/X_3wz8_P.jpg"><IMG SRC="IMAGES/X_3wz8_P.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ovdwpdb X_3wz8.pdb`|
-|Probe $ P $ with radius 6.0 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb6.0.jpg"><IMG SRC="IMAGES/prb6.0.jpg" WIDTH=300></A>||
-|Probe $ S $ with radius 1.87 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb1.87.jpg"><IMG SRC="IMAGES/prb1.87.jpg" WIDTH=300></A>||
-|Pocket $ (X \bullet P) \cap X^c) $ with Rlarge=6.0 Å|<A HREF="IMAGES/P_3wz8_rs0.jpg"><IMG SRC="IMAGES/P_3wz8_rs0.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -opocpdb P_3wz8_cls.pdb`|
-|Pocket $ (X \bullet P) \cap X^c) \circ S $ with Rlarge=6.0 Å and Rsmall=1.87 Å|<A HREF="IMAGES/P_3wz8_cls.jpg"><IMG SRC="IMAGES/P_3wz8_cls.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -opocpdb P_3wz8_cls.pdb`|
-|Pocket Pocket $ (X \bullet P) \cap X^c) \circ S $ with Rlarge=6.0 Å and Rsmall=1.87 Å <BR> with more volume than 4 small probes|<A HREF="IMAGES/P_3wz8_cls_S4.jpg"><IMG SRC="IMAGES/P_3wz8_cls_S4.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -clussizeS 4 -opocpdb P_3wz8_cls_S4.pdb`|
+|VdW volume $X$<br>(grid_width=0.8 Å)|<A HREF="IMAGES/X_3wz8_P.jpg"><IMG SRC="IMAGES/X_3wz8_P.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ovdwpdb X_3wz8.pdb`|
+|Probe $P$ with radius 6.0 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb6.0.jpg"><IMG SRC="IMAGES/prb6.0.jpg" WIDTH=300></A>||
+|Probe $S$ with radius 1.87 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb1.87.jpg"><IMG SRC="IMAGES/prb1.87.jpg" WIDTH=300></A>||
+|Pocket $(X \bullet P) \cap X^c)$ with Rlarge=6.0 Å|<A HREF="IMAGES/P_3wz8_rs0.jpg"><IMG SRC="IMAGES/P_3wz8_rs0.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -opocpdb P_3wz8_cls.pdb`|
+|Pocket $(X \bullet P) \cap X^c) \circ S$ with Rlarge=6.0 Å and Rsmall=1.87 Å|<A HREF="IMAGES/P_3wz8_cls.jpg"><IMG SRC="IMAGES/P_3wz8_cls.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -opocpdb P_3wz8_cls.pdb`|
+|Pocket Pocket $(X \bullet P) \cap X^c) \circ S$ with Rlarge=6.0 Å and Rsmall=1.87 Å <BR> with more volume than 4 small probes|<A HREF="IMAGES/P_3wz8_cls_S4.jpg"><IMG SRC="IMAGES/P_3wz8_cls_S4.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -clussizeS 4 -opocpdb P_3wz8_cls_S4.pdb`|
 
 # Usage: Multiscale Pocket
 

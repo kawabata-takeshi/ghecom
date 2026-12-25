@@ -7,7 +7,9 @@ INSTRUCTION FOR PROGRAM GHECOM
 
 [Takeshi Kawabata] takeshi.kawabata.b8@tohoku.ac.jp 
 
-2026/12/24
+2026/12/25
+
+Graduate School of Information Sciences, Toho
 
 Graduate School of Information Sciences, Tohoku University
 
@@ -18,6 +20,9 @@ the GNU Lesser General Public License (LGPL) version 3, see
 
 # What is "ghecom" ? 
 
+<p align="center">
+<A HREF="IMAGES/X_3wz8.jpg"><IMG SRC="IMAGES/ghecom_pocket_scheme.jpg" WIDTH=400>
+</p>
 The program GHECOM takes the three-dimensional structure of a protein as input and extracts geometric features, such as pockets. It represents shapes using a grid and performs calculations based on operations from mathematical morphology. The name GHECOM stands for "Grid-based HECOMi finder," where "HECOMi" is a Japanese term referring to a recessed or concave area.
 
 # Installation
@@ -39,14 +44,14 @@ If the sources is successfully compiled,  the execute file "ghecom"
 will appear in the "../bin/" directory.
 
 # Notation for target and probe shapes 
-$$X$$ : VdW volume of protein
+
 
 |Symbol|Description|
 |------|-----------|
-|$$X$$|VdW volume of protein|
+|$X$|VdW volume of protein|
 |$P$|large (external) probe|
 |$S$|small (internal) probe|
-|$P_k$| <I>k</I>-th large (external) probe|
+|$P_k$| *k*-th large (external) probe|
 
 # Notation for  mathematical morphology
  
@@ -75,6 +80,9 @@ $$X$$ : VdW volume of protein
 |[PRT](#PRT)|[Protrusion](#PRT)| $(X \bullet S)^c \bullet P ) \cap X ) \circ S$ | In the space within the molecule $X$,a small probe $S$ can enter, but a large probe $P$ cannot.|
 |[MPRT](#MPRT)|[Multiscale Protrusion](#MPRT)| $I_PRT(x) = \argmin_k [x \in (X \bullet S)^c \bullet P_k ) \cap X ) \circ S]$ |calculate multiple protrusions for $K$ large probes $P_k$, and take the protrusion with the smallest $P_k$
 
+<p align="center">
+<A HREF="IMAGES/X_3wz8.jpg"><IMG SRC="IMAGES/math_morph_operations.jpg" WIDTH=600>
+</p>
 
 # Usage: Basic Operations of Morphology
 
@@ -96,7 +104,8 @@ $$X$$ : VdW volume of protein
 |VdW volume $X$<br>(grid_width=0.8 Å)|<A HREF="IMAGES/X_3wz8_P.jpg"><IMG SRC="IMAGES/X_3wz8_P.jpg" WIDTH=300></A>|`ghecom D -ipdb 3wz8.pdb -rl 1.6 -ovdwpdb X_3wz8.pdb`|
 |Probe $P$ with radius 6.0 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb6.0.jpg"><IMG SRC="IMAGES/prb6.0.jpg" WIDTH=300></A>||
 |Probe $S$ with radius 1.87 Å (grid_width=0.8 Å)|<A HREF="IMAGES/prb1.87.jpg"><IMG SRC="IMAGES/prb1.87.jpg" WIDTH=300></A>||
-|Pocket $(X \bullet P) \cap X^c)$ with Rlarge=6.0 Å|<A HREF="IMAGES/P_3wz8_rs0.jpg"><IMG SRC="IMAGES/P_3wz8_rs0.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -opocpdb P_3wz8_cls.pdb`|
+|Region $(X \bullet P) \cap X^c)$ with Rlarge=6.0 Å without using porbe $S$ |<A HREF="IMAGES/P_3wz8_rs0.jpg"><IMG SRC="IMAGES/P_3wz8_rs0.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 0.00 -rl 6.0 -cluspock T -opocpdb P_3wz8_rs0.pdb`|
+|Pocket $(X \bullet P) \cap X^c) \circ S$ with Rlarge=6.0 Å and Rsmall=1.87 Å|<A HREF="IMAGES/P_3wz8_rs1.87.jpg"><IMG SRC="IMAGES/P_3wz8_rs1.87.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -opocpdb P_3wz8.pdb`|
 |Pocket $(X \bullet P) \cap X^c) \circ S$ with Rlarge=6.0 Å and Rsmall=1.87 Å|<A HREF="IMAGES/P_3wz8_cls.jpg"><IMG SRC="IMAGES/P_3wz8_cls.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -opocpdb P_3wz8_cls.pdb`|
 |Pocket Pocket $(X \bullet P) \cap X^c) \circ S$ with Rlarge=6.0 Å and Rsmall=1.87 Å <BR> with more volume than 4 small probes|<A HREF="IMAGES/P_3wz8_cls_S4.jpg"><IMG SRC="IMAGES/P_3wz8_cls_S4.jpg" WIDTH=300></A>|`ghecom P -ipdb 3wz8.pdb -rs 1.87 -rl 6.0 -cluspock T -clussizeS 4 -opocpdb P_3wz8_cls_S4.pdb`|
 

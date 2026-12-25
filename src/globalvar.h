@@ -11,7 +11,7 @@ Definition of basic structures
 #define MAX_FILE_NAME_LONG    2048
 #define MAX_STRING_NODE_LINE  100
 
-#define LAST_MOD_DATE     "2026/12/20"
+#define LAST_MOD_DATE     "2026/12/25"
 #define CODED_BY          "coded by Takeshi Kawabata."
 
 

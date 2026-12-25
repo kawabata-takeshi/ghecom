@@ -281,6 +281,17 @@ int main(argc,argv)
    write_ChimeraX_for_3wz8_M(buffstr);
    sprintf(buffstr,"%s.1aon_CV_P_CP.cxc",PAR.otxt_commands);
    write_ChimeraX_for_1aon_CV_P_CP(buffstr);
+   
+   sprintf(buffstr,"%s.3wz8_X.rasmol",PAR.otxt_commands);
+   write_RasMol_for_3wz8_XDECO(buffstr,'X');
+   sprintf(buffstr,"%s.3wz8_D.rasmol",PAR.otxt_commands);
+   write_RasMol_for_3wz8_XDECO(buffstr,'D');
+   sprintf(buffstr,"%s.3wz8_E.rasmol",PAR.otxt_commands);
+   write_RasMol_for_3wz8_XDECO(buffstr,'E');
+   sprintf(buffstr,"%s.3wz8_C.rasmol",PAR.otxt_commands);
+   write_RasMol_for_3wz8_XDECO(buffstr,'C');
+   sprintf(buffstr,"%s.3wz8_O.rasmol",PAR.otxt_commands);
+   write_RasMol_for_3wz8_XDECO(buffstr,'O');
  }
 
  if (argc<4){
@@ -556,7 +567,7 @@ int main(argc,argv)
     Dilation(&MapX, &MapP,1,2,'O');
     Output_CHAR3DMAP_PDB_format("dilation.pdb",'w',&MapP,1,"S",&ComStrHead); 
     if (PAR.ogrid_pdbfile[0] != '\0'){
-      Output_CHAR3DMAP_PDB_format(PAR.ogrid_pdbfile,'w',&MapX,2,"1:vdw 2:Dilation",&ComStrHead);  
+      Output_CHAR3DMAP_PDB_format(PAR.ogrid_pdbfile,'w',&MapX,2,"1:VdW 2:Dilation",&ComStrHead);  
     }
     if (PAR.ogrid_mapfile[0] != '\0'){
        Write_MapCCP4_File_CHAR3DMAP(PAR.ogrid_mapfile,&MapX,'B',2);
@@ -571,10 +582,14 @@ int main(argc,argv)
     /* Ngrid_probe = Make_Sphere_Probe_Map(&MapP,PAR.RprobeS,MapP.grid_width); */
     Erosion(&MapX,&MapP,1,2,'O');
     if (PAR.ogrid_pdbfile[0] != '\0'){
-      Output_CHAR3DMAP_PDB_format(PAR.ogrid_pdbfile,'w',&MapX,2," 1:vdw 2:Erosion",&ComStrHead); 
+      Output_CHAR3DMAP_PDB_format(PAR.ogrid_pdbfile,'w',&MapX, 2," 1:VdW 2:Erosion",&ComStrHead); 
     }
     if (PAR.ogrid_mapfile[0] != '\0'){
        Write_MapCCP4_File_CHAR3DMAP(PAR.ogrid_mapfile,&MapX,'B',2);
+    }
+
+    if (PAR.oVdWpdbfile[0]!='\0'){ 
+      Output_CHAR3DMAP_PDB_format(PAR.oVdWpdbfile,'w',&MapX, 1," 1:VdW 2:Erosion",&ComStrHead); 
     }
  }
  
@@ -591,7 +606,7 @@ int main(argc,argv)
     Ngrid = Erosion(&MapX,&MapP,2,4);
 
     if (PAR.ogrid_pdbfile[0] != '\0'){
-      Output_CHAR3DMAP_PDB_format(PAR.ogrid_pdbfile,'w',&MapX, 4,"Closing(molecular volume)",&ComStrHead); 
+      Output_CHAR3DMAP_PDB_format(PAR.ogrid_pdbfile,'w',&MapX, 4,"Closing(molecular volume) 1:VdW 2:Dilation 4:Erosion(Closing)",&ComStrHead); 
     }
     if (PAR.ogrid_mapfile[0] != '\0'){
        Write_MapCCP4_File_CHAR3DMAP(PAR.ogrid_mapfile,&MapX,'B',4);
@@ -630,15 +645,19 @@ int main(argc,argv)
        Ngrid,Ngrid*MapX.grid_width*MapX.grid_width*MapX.grid_width);
     Add_String_to_STRING_NODE(&ComStrHead,comment);
     Dilation(&MapX,&MapP,2,4,'O');
-    Ngrid = Extract_Specific_3DMAP(&MapX,4);
+    Ngrid = Count_Specific_3DMAP(&MapX,4);
     sprintf(comment,"Opening Volume %d grids, %.2f AAA",
        Ngrid,Ngrid*MapX.grid_width*MapX.grid_width*MapX.grid_width);
     Add_String_to_STRING_NODE(&ComStrHead,comment);
     if (PAR.ogrid_pdbfile[0] != '\0'){
-      Output_CHAR3DMAP_PDB_format(PAR.ogrid_pdbfile,'w',&MapX,4,"Opening",&ComStrHead); 
+      Output_CHAR3DMAP_PDB_format(PAR.ogrid_pdbfile,'w',&MapX,4,"4:Opening",&ComStrHead); 
     }
     if (PAR.ogrid_mapfile[0] != '\0'){
        Write_MapCCP4_File_CHAR3DMAP(PAR.ogrid_mapfile,&MapX,'B',4);
+    }
+
+    if (PAR.oVdWpdbfile[0]!='\0'){ 
+      Output_CHAR3DMAP_PDB_format(PAR.oVdWpdbfile,'w',&MapX, 1," 1:VdW 2:Erosion 4:Opening",&ComStrHead); 
     }
   }
 
@@ -788,7 +807,7 @@ int main(argc,argv)
       Erosion(&MapX,&MapP,2,4);
    
       Extract_A_and_notB_3DMAP(&MapX,4,1,8);
-      Extract_Specific_3DMAP(&MapX,8);
+      /* Extract_Specific_3DMAP(&MapX,8); */
 
       Erosion(&MapX,&MapS,8,16);
       Dilation(&MapX,&MapS,16,32,'O');
@@ -796,6 +815,10 @@ int main(argc,argv)
       sprintf(comment,"Pocket detected with Rsmall: %.2f A Rlarge: %.2f A. Volume: %d grids, %.2f AAA",
          PAR.RprobeS, PAR.RprobeL, Ngrid_pocket, Ngrid_pocket*MapX.grid_width*MapX.grid_width*MapX.grid_width);  
       Add_String_to_STRING_NODE(&ComStrHead,comment);  
+
+      if (PAR.oVdWpdbfile[0]!='\0'){ 
+        Output_CHAR3DMAP_PDB_format(PAR.oVdWpdbfile,'w',&MapX, 1," 1:VdW 2:Dilation_by_P 4:Closing_by_P 8:noVdW_and_XclsP 16:Erosion_by_S 32:Opening_by_S",&ComStrHead); 
+      }
    }
 
     printf("#PAR.opocmapfile '%s'\n",PAR.opocmapfile);

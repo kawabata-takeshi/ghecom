@@ -106,6 +106,7 @@ void write_ChimeraX_for_3wz8_DECO();
 void write_ChimeraX_for_3wz8_P();
 void write_ChimeraX_for_3wz8_M();
 void write_ChimeraX_for_1aon_CV_P_CP();
+void write_RasMol_for_3wz8_XDECO();
 
 /*** FUNCTIONS (LOCAL) **/
 static void print_ghecom_title();
@@ -659,12 +660,13 @@ void write_ChimeraX_for_3wz8_DECO(ofname)
   fprintf(fp,"style :GRD sphere\n");
   fprintf(fp,"size :GRD atomRadius 0.5\n");
   fprintf(fp,"color :GRD gray\n");
-
   if (ofname[0] != '-'){
     fclose(fp);
   }
 
 } /* end of write_ChimeraX_for_3wz8_DECO() */
+
+
 
 
 void write_ChimeraX_for_3wz8_P(ofname)
@@ -684,28 +686,42 @@ void write_ChimeraX_for_3wz8_P(ofname)
   fprintf(fp,"#UCSF ChimeraX script file '%s'\n",ofname);
   fprintf(fp,"#COMMAND %s\n",PAR.COMMAND);
   fprintf(fp,"#DATE    %s\n",PAR.START_DATE);
+  fprintf(fp,"#1\n");
   fprintf(fp,"open 3wz8.pdb\n");
+  fprintf(fp,"#2\n");
   fprintf(fp,"open IXV_3wz8.pdb\n");
+  fprintf(fp,"#3\n");
   fprintf(fp,"open X_3wz8.pdb\n");
+  fprintf(fp,"#4\n");
   fprintf(fp,"open prb6.0.pdb\n");
+  fprintf(fp,"#5\n");
   fprintf(fp,"open prb1.87.pdb\n");
+  fprintf(fp,"#6\n");
   fprintf(fp,"open P_3wz8_rs0.pdb\n");
+  fprintf(fp,"#7\n");
+  fprintf(fp,"open P_3wz8.pdb\n");
+  fprintf(fp,"#8\n");
   fprintf(fp,"open P_3wz8_cls.pdb\n");
+  fprintf(fp,"#9\n");
   fprintf(fp,"open P_3wz8_cls_S4.pdb\n");
   fprintf(fp,"windowsize 1000 800\n");
   fprintf(fp,"set bgcolor white\n");
   fprintf(fp,"camera ortho\n");
   fprintf(fp,"lighting simple\n");
   fprintf(fp,"lighting depthCue false\n");
-  fprintf(fp,"turn y 60\n");
+  fprintf(fp,"turn y 90\n");
   fprintf(fp,"turn x -30\n");
   fprintf(fp,"turn z 20\n");
   fprintf(fp,"display :GRD\n");
   fprintf(fp,"style :GRD sphere\n");
   fprintf(fp,"size :GRD atomRadius 0.5\n");
   fprintf(fp,"color :GRD gray\n");
-  fprintf(fp,"rainbow #7 structure \n");
-  fprintf(fp,"color #8 blue\n");
+  fprintf(fp,"color #4 lightgreen\n");
+  fprintf(fp,"color #5 salmon\n");
+  fprintf(fp,"color #6 lightgreen\n");
+  fprintf(fp,"color #7 salmon\n");
+  fprintf(fp,"rainbow #8 structure\n");
+  fprintf(fp,"color #9 blue\n");
 
   if (ofname[0] != '-'){
     fclose(fp);
@@ -807,3 +823,88 @@ void write_ChimeraX_for_1aon_CV_P_CP(ofname)
   }
 
 } /* end of write_ChimeraX_for_1aon_CV_P_CP() */
+
+
+
+
+void write_RasMol_for_3wz8_XDECO(ofname, type)
+  char *ofname;
+  char type;  /* 'X', 'D', 'E', 'C','O' */
+{
+  FILE *fp;
+
+  if (ofname[0] == '-'){
+    fp = stdout;  
+  }
+  else{
+    fp = fopen(ofname,"w");  
+    printf("#write_RasMol_for_3wz8_XDECO(type '%c') --> '%s'\n",type,ofname);
+  }
+
+  fprintf(fp,"#RasMol script file '%s' type '%c'\n",ofname, type);
+
+  fprintf(fp,"#COMMAND %s\n",PAR.COMMAND);
+  fprintf(fp,"#DATE    %s\n",PAR.START_DATE);
+  fprintf(fp,"#Recommended_RasMol_command: rasmol -width 1000 -height 1000 -script %s\n",ofname);
+  if (type == 'X'){
+    fprintf(fp,"load X_3wz8.pdb\n");
+  }
+  else if (type == 'D'){
+    fprintf(fp,"load D_3wz8.pdb\n");
+  }
+  else if (type == 'E'){
+    fprintf(fp,"load vdw_E_3wz8.pdb\n");
+  }
+  else if (type == 'C'){
+    fprintf(fp,"load C_3wz8.pdb\n");
+  }
+  else if (type == 'O'){
+    fprintf(fp,"load vdw_O_3wz8.pdb\n");
+  }
+
+  fprintf(fp,"background white\n");
+  fprintf(fp,"set specular true\n");
+  fprintf(fp,"rotate x 180\n");
+  fprintf(fp,"rotate y 90\n");
+  fprintf(fp,"rotate x -30\n");
+  fprintf(fp,"rotate z -20\n");
+  fprintf(fp,"wireframe false\n");
+  fprintf(fp,"spacefill 120\n");
+  if (type == 'X'){
+    fprintf(fp,"color gray\n");
+  }
+  else if (type == 'D'){
+    fprintf(fp,"select temperature==300\n");
+    fprintf(fp,"color gray\n");
+    fprintf(fp,"select temperature==200\n");
+    fprintf(fp,"color orange\n");
+  }
+  else if (type == 'E'){
+    fprintf(fp,"select temperature==100\n");
+    fprintf(fp,"color gray\n");
+    fprintf(fp,"select temperature==300\n");
+    fprintf(fp,"color blue\n");
+  }
+  else if (type == 'C'){
+    fprintf(fp,"select temperature==700\n");
+    fprintf(fp,"color gray\n");
+    fprintf(fp,"select temperature==600\n");
+    fprintf(fp,"color magenta\n");
+  }
+  else if (type == 'O'){
+    fprintf(fp,"select temperature<400\n");
+    fprintf(fp,"color gray\n");
+    fprintf(fp,"select temperature>=400\n");
+    fprintf(fp,"color cyan\n");
+  }
+  else{
+    printf("#ERROR(write_RasMol_for_3wz8_XDECO): Improper type '%c'.\n",type);
+    exit(1);
+  }
+  fprintf(fp,"slab 50\n");
+
+  if (ofname[0] != '-'){
+    fclose(fp);
+  }
+
+} /* end of write_ChimeraX_for_3wz8_XDECO() */

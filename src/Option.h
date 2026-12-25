@@ -68,4 +68,5 @@ extern void write_ChimeraX_for_3wz8_DECO();
 extern void write_ChimeraX_for_3wz8_P();
 extern void write_ChimeraX_for_3wz8_M();
 extern void write_ChimeraX_for_1aon_CV_P_CP();
+extern void write_RasMol_for_3wz8_XDECO();
 

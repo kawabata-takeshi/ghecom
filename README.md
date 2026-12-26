@@ -7,7 +7,7 @@ INSTRUCTION FOR PROGRAM GHECOM
 
 [Takeshi Kawabata] takeshi.kawabata.b8@tohoku.ac.jp 
 
-2026/12/25
+2026/12/26
 
 Graduate School of Information Sciences, Toho
 
@@ -21,7 +21,7 @@ the GNU Lesser General Public License (LGPL) version 3, see
 # What is "ghecom" ? 
 
 <p align="center">
-<A HREF="IMAGES/X_3wz8.jpg"><IMG SRC="IMAGES/ghecom_pocket_scheme.jpg" WIDTH=400>
+<A HREF="IMAGES/X_3wz8.jpg"><IMG SRC="IMAGES/ghecom_pocket_scheme.jpg" WIDTH=400></A>
 </p>
 The program GHECOM takes the three-dimensional structure of a protein as input and extracts geometric features, such as pockets. It represents shapes using a grid and performs calculations based on operations from mathematical morphology. The name GHECOM stands for "Grid-based HECOMi finder," where "HECOMi" is a Japanese term referring to a recessed or concave area.
 
@@ -69,19 +69,19 @@ will appear in the "../bin/" directory.
 
 |MODE(``-M``)|Type|Definition by Mathematical morphology|Description|
 |---|---|---|---|
-|[D](#D)|[Dilation](#D)| $X \oplus P$ | Dilated $X$ by probe $P$ |
-|[E](#E)|[Erosion](#E)|  $X \ominus P  $| Eroded  $X$ by probe $P$ |
-|[C](#C)|[Closing](#C)|  $X \bullet P = (X \oplus P) \ominus P$ | Closing (molecular surface) $X$ by probe $P$. Space where $P$ cannot enter around $X$. |
-|[O](#O)|[Opening](#O)|  $X \circ P   = (X \ominus P) \oplus P$ | Opening $X$ by probe $P$. Space where $P$ can enter within $X$. |
-|[P](#P)|[Pocket](#P)| $(X \bullet P ) \cap X^c ) \circ S$ |A small probe $S$ can enter, but a large probe $P$ cannot.|
-|[M](#M)|[Multiscale Pocket](#M)| $I_P(x) = \argmin_k [x \in (X \bullet P_k ) \cap X^c ) \circ S]$ |calculate multiple pockets for $K$ large probes $P_k$, and take the pocket with the smallest $P_k$
-|[V](#V)|[cavity](#V)| $[\bigcup_{k}^{K} I_X (C_k[X^c \ominus P])]\oplus P$ | A space where probe $P$ can enter, but cannot escape to the outside.|
-|[CV](#CV)|[cave pocket](#CV)| $((C_{out}[(X \bullet P)^c \ominus P] \oplus P)^c \cap X^c ) \circ S$ | A space into which an internal probe $P$ can enter, but an external probe $P$ cannot enter from outside of $X$. |
-|[PRT](#PRT)|[Protrusion](#PRT)| $(X \bullet S)^c \bullet P ) \cap X ) \circ S$ | In the space within the molecule $X$,a small probe $S$ can enter, but a large probe $P$ cannot.|
-|[MPRT](#MPRT)|[Multiscale Protrusion](#MPRT)| $I_PRT(x) = \argmin_k [x \in (X \bullet S)^c \bullet P_k ) \cap X ) \circ S]$ |calculate multiple protrusions for $K$ large probes $P_k$, and take the protrusion with the smallest $P_k$
+|D|Dilation| $X \oplus P$ | Dilated $X$ by probe $P$ |
+|E|Erosion|  $X \ominus P  $| Eroded  $X$ by probe $P$ |
+|C|Closing|  $X \bullet P = (X \oplus P) \ominus P$ | Closing (molecular surface) $X$ by probe $P$. Space where $P$ cannot enter around $X$. |
+|O|Opening|  $X \circ P   = (X \ominus P) \oplus P$ | Opening $X$ by probe $P$. Space where $P$ can enter within $X$. |
+|P|Pocket| $(X \bullet P ) \cap X^c ) \circ S$ |A small probe $S$ can enter, but a large probe $P$ cannot.|
+|M|Multiscale Pocket| $I_P(x) = \argmin_k [x \in (X \bullet P_k ) \cap X^c ) \circ S]$ |calculate multiple pockets for $K$ large probes $P_k$, and take the pocket with the smallest $P_k$
+|V|cavity| $[\bigcup_{k}^{K} I_X (C_k[X^c \ominus P])]\oplus P$ | A space where probe $P$ can enter, but cannot escape to the outside.|
+|CV|cave pocket| $((C_{out}[(X \bullet P)^c \ominus P] \oplus P)^c \cap X^c ) \circ S$ | A space into which an internal probe $P$ can enter, but an external probe $P$ cannot enter from outside of $X$. |
+|PRT|Protrusion| $(X \bullet S)^c \bullet P ) \cap X ) \circ S$ | In the space within the molecule $X$,a small probe $S$ can enter, but a large probe $P$ cannot.|
+|MPRT|Multiscale Protrusion| $I_PRT(x) = \argmin_k [x \in (X \bullet S)^c \bullet P_k ) \cap X ) \circ S]$ |calculate multiple protrusions for $K$ large probes $P_k$, and take the protrusion with the smallest $P_k$
 
 <p align="center">
-<A HREF="IMAGES/X_3wz8.jpg"><IMG SRC="IMAGES/math_morph_operations.jpg" WIDTH=600>
+<A HREF="IMAGES/X_3wz8.jpg"><IMG SRC="IMAGES/math_morph_operations.jpg" WIDTH=600></A>
 </p>
 
 # Usage: Basic Operations of Morphology
@@ -127,8 +127,8 @@ will appear in the "../bin/" directory.
 |Example|Output|Command|
 |---|---|---|
 |Clipped surface model of PDB ID:1aon|<A HREF="IMAGES/1aon_surface_clip.jpg"><IMG SRC="IMAGES/1aon_surface_clip.jpg" WIDTH=300></A>||
-|Pocket with Rlarge 25 Å|<A HREF="IMAGES/CV_1aon.jpg"><IMG SRC="IMAGES/CV_1aon.jpg" WIDTH=300></A>|`ghecom CV -icif 1aon.cif -gw 4 -rl 25 -cluspock F -opocpdb CV_1aon_pock.pdb -opocmap CV_1aon_pock.map`|
-|Cavity with Rlarge= 25 Å and Rsmall= 10 Å|<A HREF="IMAGES/P_1aon.jpg"><IMG SRC="IMAGES/P_1aon.jpg" WIDTH=300></A>|`ghecom P  -icif 1aon.cif -gw 4 -rs 10 -rl 25 -cluspock F -opocpdb P_1aon_pock.pdb -opocmap P_1aon_pock.map P_1aon_pock.map`|
+|Cavity with Rlarge= 25 Å|<A HREF="IMAGES/CV_1aon.jpg"><IMG SRC="IMAGES/CV_1aon.jpg" WIDTH=300></A>|`ghecom CV -icif 1aon.cif -gw 4 -rl 25 -cluspock F -opocpdb CV_1aon_pock.pdb -opocmap CV_1aon_pock.map`|
+|Pocket with Rlarge 25 Å and Rsmall= 10 Å|<A HREF="IMAGES/P_1aon.jpg"><IMG SRC="IMAGES/P_1aon.jpg" WIDTH=300></A>|`ghecom P  -icif 1aon.cif -gw 4 -rs 10 -rl 25 -cluspock F -opocpdb P_1aon_pock.pdb -opocmap P_1aon_pock.map P_1aon_pock.map`|
 |Cave pocket with Rlarge= 25 Å and Rsmall= 10 Å|<A HREF="IMAGES/CP_1aon.jpg"><IMG SRC="IMAGES/CP_1aon.jpg" WIDTH=300></A>|`ghecom CP -icif 1aon.cif -gw 4 -rs 10 -rl 25 -cluspock F -opocpdb CP_1aon_pock.pdb -opocmap CP_1aon_pock.map`|
 
 #References
